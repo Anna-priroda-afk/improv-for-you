@@ -21,7 +21,7 @@ window.SITE_DATA = {
     email: 'hello@example.com',
     phone: '+7 (999) 000-00-00',
     telegram: '@your_troupe',
-    vk: 'https://vk.com/write-244426319',
+    vk: 'https://vk.me/club244426319',
     venue: 'Камерный зал «Подвал», ул. Примерная, 12',
     hours: 'Пн–Пт, 11:00–19:00'
   },
