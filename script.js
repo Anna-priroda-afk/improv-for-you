@@ -65,20 +65,18 @@
       const id = match[1];
       const webUrl = href;
 
-      // Для сообщений сообществу VK использует отрицательный peer id
-      const appUrl = 'vk://im?sel=-' + id;
-
       if (isAndroid) {
-        // Android: intent открывает диалог в приложении VK; если приложения нет — browser_fallback_url
+        // Android: открываем ссылку vk.me внутри приложения VK
         const fallback = encodeURIComponent(webUrl);
         window.location.href =
-          'intent://im?sel=-' + id +
-          '#Intent;package=com.vkontakte.android;scheme=vk;S.browser_fallback_url=' +
+          'intent://vk.me/club' + id +
+          '#Intent;scheme=https;package=com.vkontakte.android;S.browser_fallback_url=' +
           fallback + ';end';
         return;
       }
 
-      // iOS: пробуем deep link, fallback на веб-ссылку только если приложение не открылось
+      // iOS: пробуем deep link в чат сообщества, fallback на веб-ссылку только если приложение не открылось
+      const appUrl = 'vk://vk.com/im?sel=-' + id;
       let done = false;
       const cancel = () => { done = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onHide); };
       const onHide = () => { if (document.hidden) cancel(); };
