@@ -55,20 +55,37 @@
     // На мобильных пробуем открыть VK в приложении, иначе оставляем веб-ссылку
     const openVkApp = (event) => {
       const href = event.currentTarget.href;
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      if (!isMobile) return;
+      const ua = navigator.userAgent;
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (!isAndroid && !isIOS) return;
       const match = href.match(/vk\.com\/(?:write|club|public)-?(\d+)/i) || href.match(/vk\.me\/(?:club|public)-?(\d+)/i);
       if (!match) return;
       event.preventDefault();
-      const appUrl = 'vk://vk.com/im?sel=-' + match[1];
-      const started = Date.now();
+      const id = match[1];
+      const webUrl = href;
+
+      if (isAndroid) {
+        // Android: intent открывает приложение; если его нет — browser_fallback_url
+        const fallback = encodeURIComponent(webUrl);
+        window.location.href =
+          'intent://vk.com/write-' + id +
+          '#Intent;package=com.vkontakte.android;scheme=https;S.browser_fallback_url=' +
+          fallback + ';end';
+        return;
+      }
+
+      // iOS: пробуем deep link, fallback на веб-ссылку только если приложение не открылось
+      const appUrl = 'vk://vk.com/write-' + id;
+      let done = false;
+      const cancel = () => { done = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onHide); };
+      const onHide = () => { if (document.hidden) cancel(); };
+      document.addEventListener('visibilitychange', onHide);
+      const timer = setTimeout(() => {
+        document.removeEventListener('visibilitychange', onHide);
+        if (!done && !document.hidden) window.location.href = webUrl;
+      }, 1500);
       window.location.href = appUrl;
-      setTimeout(() => {
-        // Если приложение не открылось, переходим по обычной ссылке
-        if (!document.hidden && Date.now() - started < 1500) {
-          window.location.href = href;
-        }
-      }, 900);
     };
 
     if (vk) vk.addEventListener('click', openVkApp);
