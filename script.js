@@ -66,17 +66,17 @@
       const webUrl = href;
 
       if (isAndroid) {
-        // Android: открываем ссылку vk.me внутри приложения VK
+        // Android: открываем чат сообщества внутри приложения VK
         const fallback = encodeURIComponent(webUrl);
         window.location.href =
-          'intent://vk.me/club' + id +
+          'intent://vk.com/im?sel=-' + id +
           '#Intent;scheme=https;package=com.vkontakte.android;S.browser_fallback_url=' +
           fallback + ';end';
         return;
       }
 
       // iOS: пробуем deep link в чат сообщества, fallback на веб-ссылку только если приложение не открылось
-      const appUrl = 'vk://vk.com/im?sel=-' + id;
+      const appUrl = 'vk://im?sel=-' + id;
       let done = false;
       const cancel = () => { done = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onHide); };
       const onHide = () => { if (document.hidden) cancel(); };
