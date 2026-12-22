@@ -41,6 +41,17 @@
     const tg = $('[data-contact-tg]');
     if (tg) tg.href = 'https://t.me/' + contacts.telegram.replace(/^@/, '');
   }
+  if (contacts.vk) {
+    const vk = $('[data-contact-vk]');
+    const vkWidget = $('.vk-widget');
+    if (vk) vk.href = contacts.vk;
+    if (vkWidget) vkWidget.href = contacts.vk;
+    const vkLabel = $('[data-contact-vk-label]');
+    if (vkLabel) {
+      const short = contacts.vk.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+      vkLabel.textContent = short;
+    }
+  }
   if (contacts.phone) {
     setText('[data-contact-phone]', contacts.phone);
     const phone = $('[data-contact-phone-link]');
