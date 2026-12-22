@@ -386,6 +386,21 @@ h1 em, h2 em { font-weight: 500; font-style: italic; color: var(--accent); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 12px; color: var(--muted); }
 .footer-bottom a:hover { color: var(--accent); }
 
+/* ===== VK WIDGET ===== */
+.vk-widget {
+  position: fixed; right: 24px; bottom: 24px; z-index: 70;
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #0077ff; color: #fff;
+  padding: 14px 20px; border-radius: 100px;
+  box-shadow: 0 10px 28px rgba(0, 119, 255, .32), 0 2px 8px rgba(0,0,0,.2);
+  font-size: 13px; font-weight: 700;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.vk-widget:hover { transform: translateY(-4px); background: #1a86ff; box-shadow: 0 16px 36px rgba(0, 119, 255, .4), 0 4px 10px rgba(0,0,0,.24); }
+.vk-widget:focus-visible { outline-color: #fff; outline-offset: 3px; }
+.vk-widget-icon { display: grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; }
+.vk-widget-icon svg { display: block; }
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1100px) {
   .hero-grid { gap: 30px; }
@@ -452,6 +467,8 @@ h1 em, h2 em { font-weight: 500; font-style: italic; color: var(--accent); }
   .faq-item summary { font-size: 17px; }
   .contact-list a, .contact-list > div { grid-template-columns: 1fr; gap: 4px; }
   .footer-bottom { flex-direction: column; }
+  .vk-widget { right: 16px; bottom: 16px; padding: 14px; gap: 0; }
+  .vk-widget-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
