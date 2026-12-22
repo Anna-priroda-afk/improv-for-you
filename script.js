@@ -51,6 +51,28 @@
       const short = contacts.vk.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
       vkLabel.textContent = short;
     }
+
+    // На мобильных пробуем открыть VK в приложении, иначе оставляем веб-ссылку
+    const openVkApp = (event) => {
+      const href = event.currentTarget.href;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (!isMobile) return;
+      const match = href.match(/vk\.com\/(?:write|club|public)-?(\d+)/i) || href.match(/vk\.me\/(?:club|public)-?(\d+)/i);
+      if (!match) return;
+      event.preventDefault();
+      const appUrl = 'vk://vk.com/im?sel=-' + match[1];
+      const started = Date.now();
+      window.location.href = appUrl;
+      setTimeout(() => {
+        // Если приложение не открылось, переходим по обычной ссылке
+        if (!document.hidden && Date.now() - started < 1500) {
+          window.location.href = href;
+        }
+      }, 900);
+    };
+
+    if (vk) vk.addEventListener('click', openVkApp);
+    if (vkWidget) vkWidget.addEventListener('click', openVkApp);
   }
   if (contacts.phone) {
     setText('[data-contact-phone]', contacts.phone);
